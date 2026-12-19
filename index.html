@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VICC | Moda</title>
+<style>
+:root{--wine:#641b32;--wine2:#8b2948;--cream:#fff8f6;--ink:#2b2023;--muted:#806d73}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(135deg,#4a1024,var(--wine2));color:white;padding:28px 18px 24px;text-align:center}
+.logo{font-family:Georgia,serif;font-size:42px;letter-spacing:8px;margin:0}.tag{font-size:12px;letter-spacing:3px;margin-top:7px;opacity:.9}
+nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:13px;background:#fff;position:sticky;top:0;z-index:2;box-shadow:0 2px 10px #0000000c}
+nav a{color:var(--wine);text-decoration:none;font-weight:bold;font-size:13px}
+.hero{padding:35px 20px;text-align:center;background:#f3e5e8}.download-btn{display:inline-block;margin-top:16px;border:0;border-radius:24px;padding:12px 20px;background:#641b32;color:#fff;font-weight:bold;cursor:pointer}.hero h1{font:30px Georgia,serif;color:var(--wine);margin:0 0 9px}.hero p{color:var(--muted);margin:0}
+main{max-width:1050px;margin:auto;padding:24px 16px}.section-title{font:25px Georgia,serif;color:var(--wine);margin:10px 0 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filters button,.btn{border:0;border-radius:22px;padding:10px 16px;background:var(--wine);color:white;cursor:pointer;font-weight:bold}.filters button.active{background:#c17b91;color:#2b1720}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}
+.product{background:white;border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #45152912;border:1px solid #f0e2e6}
+.product .photo{height:190px;background:linear-gradient(145deg,#f4e7eb,#e7cbd4);display:grid;place-items:center;color:#8a5365;font-size:42px;overflow:hidden}.product .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.product .info{padding:12px}.product h3{margin:0 0 6px;font-size:16px}.price{color:var(--wine);font-weight:bold;font-size:19px}.stock{font-size:12px;color:var(--muted);margin:6px 0 10px}
+.product button{width:100%;border:0;background:var(--wine);color:white;border-radius:9px;padding:10px;cursor:pointer}
+.panel{background:white;padding:18px;border-radius:15px;margin-top:28px;box-shadow:0 5px 18px #45152910}.panel h2{font:22px Georgia,serif;color:var(--wine);margin:0 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+input,select{width:100%;padding:11px;border:1px solid #dfcbd2;border-radius:9px;margin:5px 0 12px;background:white}
+label{font-size:12px;font-weight:bold;color:#60444e}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f0e5e9;font-size:14px}
+.total{font-size:20px;font-weight:bold;color:var(--wine);margin:14px 0}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+footer{text-align:center;padding:25px;background:#4a1024;color:#fff;margin-top:30px;font-size:13px}
+.hidden{display:none}.admin-toggle{background:transparent;color:var(--wine);border:1px solid #d9b8c4;border-radius:20px;padding:8px 13px;cursor:pointer}
+@media(min-width:700px){.hero{padding:50px}.product .photo{height:190px}}
+</style>
+</head>
+<body>
+<header><h1 class="logo">VICC</h1><div class="tag">MODA • ESTILO • VOCÊ</div></header>
+<nav><a href="#catalogo">CATÁLOGO</a><a href="#pedido">MEU PEDIDO</a><a href="#entrega">ENTREGA</a><a href="#admin">GERENCIAR</a></nav>
+<section class="hero"><h1>Vista seu estilo.</h1><p>Escolha suas peças favoritas e monte seu pedido.</p><button class="download-btn" onclick="downloadVicc()">BAIXAR VICC</button><p class="note">Baixe uma cópia da loja para guardar no seu aparelho.</p></section>
+<main>
+<section id="catalogo"><h2 class="section-title">Nosso catálogo</h2>
+<div class="filters" id="filters">
+<button class="active" onclick="filterProducts('Todos',this)">Todos</button>
+<button onclick="filterProducts('Vestido',this)">Vestidos</button>
+<button onclick="filterProducts('Blusa',this)">Blusas</button>
+<button onclick="filterProducts('Body',this)">Bodies</button>
+<button onclick="filterProducts('Marcação',this)">Marcação</button>
+</div>
+<div class="products" id="products"></div>
+</section>
+<section class="panel" id="pedido"><h2>Meu pedido</h2><div id="cart"><p class="note">Adicione produtos do catálogo para começar.</p></div>
+<div class="row"><div><label>Quantidade total de peças</label><div id="qty">0</div></div><div><label>Taxa de entrega</label><div id="delivery">R$ 0,00</div></div></div>
+<div class="total" id="grandTotal">Total: R$ 0,00</div>
+<div class="row"><div><label>Nome completo da cliente</label><input id="customer" placeholder="Nome completo"></div><div><label>Telefone da cliente</label><input id="customerPhone" type="tel" placeholder="(DDD) 99999-9999"></div></div>
+<label>Endereço completo de entrega</label><input id="address" placeholder="Rua, número, complemento, bairro e cidade">
+<label>Referência para encontrar o endereço</label><input id="reference" placeholder="Ex.: casa com portão azul, perto da praça">
+<label>Forma de pagamento</label><select id="payment"><option value="Dinheiro">Dinheiro</option><option value="Cartão">Cartão</option><option value="Pix">Pix</option></select>
+<label>Observações (opcional)</label><input id="obs" placeholder="Cor, tamanho ou referência">
+<button class="btn" style="width:100%" onclick="sendOrder()">Confirmar pedido pelo WhatsApp</button>
+<p class="note">A confirmação será preparada no WhatsApp. Informe seu número da loja na área de gerenciamento para ativar o envio.</p>
+</section>
+<section class="panel" id="entrega"><h2>Taxa de entrega</h2><p class="note">• 1 peça: R$ 15,00<br>• 2 peças: R$ 10,00<br>• 3 peças: R$ 10,00<br>• 4 peças ou mais: grátis</p></section>
+<section class="panel" id="admin"><h2>Gerenciar loja</h2><p class="note">Edite valores, estoque e produtos. As alterações ficam salvas neste navegador.</p>
+<div class="row"><div><label>WhatsApp da loja (com DDD)</label><input id="whatsapp" placeholder="Ex.: 5564999999999"></div><div><label>Categoria</label><select id="newCategory"><option>Vestido</option><option>Blusa</option><option>Body</option><option>Marcação</option></select></div></div>
+<div class="row"><div><label>Nome da peça</label><input id="newName" placeholder="Ex.: Vestido canelado"></div><div><label>Foto da roupa</label><input id="newPhoto" type="file" accept="image/*"></div><div><label>Preço (R$)</label><select id="newPrice"><option value="10">10,00</option><option value="15">15,00</option><option value="20">20,00</option></select></div><div><label>Estoque</label><input id="newStock" type="number" min="0" value="1"></div></div>
+<button class="btn" onclick="addProduct()">Adicionar peça</button>
+<div id="manageList" style="margin-top:18px"></div>
+</section>
+</main>
+<footer>VICC • Moda para todos os momentos</footer>
+<script>
+const defaults=[
+{id:1,name:'Vestido básico',cat:'Vestido',price:20,stock:1},
+{id:2,name:'Blusa casual',cat:'Blusa',price:15,stock:1},
+{id:3,name:'Body básico',cat:'Body',price:15,stock:1},
+{id:4,name:'Peça de marcação',cat:'Marcação',price:10,stock:1}
+];
+let products=JSON.parse(localStorage.getItem('vicc_products')||'null')||defaults;
+let cart={};let pendingOrders=JSON.parse(localStorage.getItem('vicc_orders')||'[]');let activeFilter='Todos';
+const money=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
+function save(){localStorage.setItem('vicc_products',JSON.stringify(products))}
+function downloadVicc(){const source='<!DOCTYPE html>\\n'+document.documentElement.outerHTML;const blob=new Blob([source],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='VICC-loja.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
+
+function render(){
+ const area=document.getElementById('products');area.innerHTML='';
+ products.filter(p=>activeFilter==='Todos'||p.cat===activeFilter).forEach(p=>{
+ const el=document.createElement('article');el.className='product';
+ const photo=p.photo?`<img src="${p.photo}" alt="${esc(p.name)}">`:'V';
+ el.innerHTML=`<div class="photo">${photo}</div><div class="info"><h3>${esc(p.name)}</h3><div class="price">${money(p.price)}</div><div class="stock">${p.stock>0?'Disponível: '+p.stock:'Esgotado'}</div><button ${p.stock<1?'disabled':''} onclick="addToCart(${p.id})">${p.stock>0?'Adicionar ao pedido':'Indisponível'}</button></div>`;
+ area.appendChild(el);
+ });renderManage();renderCart();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function filterProducts(cat,btn){activeFilter=cat;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render()}
+function addToCart(id){let p=products.find(x=>x.id===id);if(!p||p.stock<=0)return;if((cart[id]||0)>=p.stock){alert('Não há mais unidades disponíveis no estoque.');return}cart[id]=(cart[id]||0)+1;renderCart()}
+function changeQty(id,delta){let p=products.find(x=>x.id===id);cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];if(cart[id]>p.stock)cart[id]=p.stock;renderCart()}
+function deliveryFee(q){return q===0?0:q===1?15:q===2?10:q===3?10:0}
+function renderCart(){
+ let q=Object.values(cart).reduce((a,b)=>a+b,0),subtotal=0;let html='';
+ Object.entries(cart).forEach(([id,n])=>{let p=products.find(x=>x.id==id);if(!p)return;subtotal+=p.price*n;html+=`<div class="cart-item"><span>${esc(p.name)} × ${n} — ${money(p.price*n)}</span><span><button onclick="changeQty(${id},-1)">−</button> <button onclick="changeQty(${id},1)">+</button></span></div>`});
+ document.getElementById('cart').innerHTML=html||'<p class="note">Adicione produtos do catálogo para começar.</p>';
+ document.getElementById('qty').textContent=q;document.getElementById('delivery').textContent=money(deliveryFee(q));document.getElementById('grandTotal').textContent='Total: '+money(subtotal+deliveryFee(q));
+}
+function readPhoto(file){return new Promise((resolve,reject)=>{if(!file){resolve('');return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');const max=900;const scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.78))};img.onerror=reject;img.src=reader.result};reader.onerror=reject;reader.readAsDataURL(file)})}
+async function addProduct(){let name=document.getElementById('newName').value.trim(),cat=document.getElementById('newCategory').value,price=Number(document.getElementById('newPrice').value),stock=Math.max(0,Number(document.getElementById('newStock').value)),file=document.getElementById('newPhoto').files[0];if(!name){alert('Digite o nome da peça.');return}try{let photo=await readPhoto(file);products.push({id:Date.now(),name,cat,price,stock,photo});save();document.getElementById('newName').value='';document.getElementById('newPhoto').value='';render()}catch(e){alert('Não foi possível carregar essa foto. Tente outra imagem.')}}
+function renderManage(){let el=document.getElementById('manageList');let orders=pendingOrders.slice().reverse();el.innerHTML='<h3 style="color:#641b32">Pedidos para confirmar</h3>'+(orders.length?orders.map(o=>`<div class="panel" style="margin:10px 0;padding:12px"><b>Pedido #${o.id}</b> <span style="color:#8b2948;font-weight:bold">${o.status==='sold'?'VENDIDO':o.status==='not_sold'?'NÃO VENDIDO':'AGUARDANDO SUA CONFIRMAÇÃO'}</span><p class="note">${esc(o.customer||'Cliente')} • ${esc(o.phone||'')}<br>${esc(o.address||'')}<br>${o.items.map(i=>`${esc(i.name)} × ${i.qty}`).join('<br>')}<br>Total: ${money(o.total)} • Pagamento: ${esc(o.payment||'')}</p>${o.status==='pending'?`<button class="btn" onclick="confirmSold(${o.id})">Confirmar que foi vendido</button> <button class="admin-toggle" onclick="markNotSold(${o.id})">Não foi vendido</button>`:''}</div>`).join(''):'<p class="note">Nenhum pedido aguardando confirmação.</p>')+'<h3 style="color:#641b32;margin-top:22px">Peças cadastradas</h3>'+products.map(p=>`<div class="cart-item" style="align-items:center"><span><b>${esc(p.name)}</b><br><small>${p.cat} • ${money(p.price)} • estoque ${p.stock} • ${p.photo?'foto adicionada':'sem foto'}</small></span><span><button onclick="choosePhoto(${p.id})">Foto</button> <button onclick="editProduct(${p.id})">Editar</button> <button onclick="removeProduct(${p.id})">×</button></span></div>`).join('')}
+function saveOrders(){localStorage.setItem('vicc_orders',JSON.stringify(pendingOrders))}
+function confirmSold(id){let o=pendingOrders.find(x=>x.id===id);if(!o||o.status!=='pending')return;for(const item of o.items){const p=products.find(x=>x.id===item.productId);if(!p||p.stock<item.qty){alert('Estoque insuficiente para confirmar este pedido. Ajuste o estoque ou marque como não vendido.');return}}for(const item of o.items){const p=products.find(x=>x.id===item.productId);p.stock-=item.qty}o.status='sold';o.confirmedAt=new Date().toISOString();save();saveOrders();render()}
+function markNotSold(id){let o=pendingOrders.find(x=>x.id===id);if(!o||o.status!=='pending')return;o.status='not_sold';saveOrders();render()}
+function choosePhoto(id){const input=document.createElement('input');input.type='file';input.accept='image/*';input.onchange=async()=>{if(!input.files[0])return;try{const p=products.find(x=>x.id===id);p.photo=await readPhoto(input.files[0]);save();render()}catch(e){alert('Não foi possível carregar essa foto.')}};input.click()}
+function editProduct(id){let p=products.find(x=>x.id===id);let name=prompt('Nome da peça:',p.name);if(name===null)return;let price=prompt('Preço (10, 15 ou 20):',p.price);if(price===null)return;let stock=prompt('Quantidade em estoque:',p.stock);if(stock===null)return;price=Number(price);stock=Number(stock);if(!name.trim()||![10,15,20].includes(price)||!Number.isInteger(stock)||stock<0){alert('Confira nome, preço (10, 15 ou 20) e estoque.');return}p.name=name.trim();p.price=price;p.stock=stock;save();render()}
+function removeProduct(id){if(confirm('Remover esta peça do catálogo?')){products=products.filter(p=>p.id!==id);delete cart[id];save();render()}}
+function sendOrder(){let q=Object.values(cart).reduce((a,b)=>a+b,0);if(!q){alert('Adicione pelo menos uma peça.');return}let phone=document.getElementById('whatsapp').value.replace(/\\D/g,'');if(!phone){alert('Cadastre o WhatsApp da loja em Gerenciar loja.');return}let subtotal=0,lines=[],items=[];Object.entries(cart).forEach(([id,n])=>{let p=products.find(x=>x.id==id);if(!p)return;subtotal+=p.price*n;lines.push(`${p.name} x${n} - ${money(p.price*n)}`);items.push({productId:p.id,name:p.name,qty:n,unitPrice:p.price})});let total=subtotal+deliveryFee(q);let customer=document.getElementById('customer').value,customerPhone=document.getElementById('customerPhone').value,address=document.getElementById('address').value,reference=document.getElementById('reference').value,payment=document.getElementById('payment').value,obs=document.getElementById('obs').value;let order={id:Date.now(),status:'pending',customer,phone:customerPhone,address,reference,payment,obs,items,qty:q,delivery:deliveryFee(q),total,createdAt:new Date().toISOString()};pendingOrders.push(order);saveOrders();let msg=`Olá! Quero fazer um pedido na VICC:\\n${lines.join('\\n')}\\nQuantidade: ${q}\\nEntrega: ${money(deliveryFee(q))}\\nTotal: ${money(total)}\\nNome: ${customer}\\nTelefone da cliente: ${customerPhone}\\nEndereço completo: ${address}\\nReferência: ${reference}\\nForma de pagamento: ${payment}\\nObservações: ${obs}\\n\\nAguardando confirmação da loja.`;cart={};render();window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');}
+document.getElementById('whatsapp').value=localStorage.getItem('vicc_whatsapp')||'5564992596605';
+localStorage.setItem('vicc_whatsapp', document.getElementById('whatsapp').value);
+document.getElementById('whatsapp').addEventListener('change',e=>localStorage.setItem('vicc_whatsapp',e.target.value));
+render();
+</script>
+</body></html>

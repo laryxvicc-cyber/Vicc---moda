@@ -1,0 +1,17 @@
+VICC — Projeto Android
+
+Este pacote contém o projeto-fonte Android que transforma o site VICC em um aplicativo Android usando WebView.
+
+COMO GERAR O APK
+1. Instale o Android Studio em um computador.
+2. Extraia o arquivo ZIP.
+3. No Android Studio, escolha "Open" e selecione a pasta VICC-Android.
+4. Aguarde a sincronização do Gradle e a instalação do Android SDK 35, se solicitado.
+5. No menu Build, escolha Build Bundle(s) / APK(s) > Build APK(s).
+6. Ao terminar, o Android Studio mostrará o caminho do APK gerado.
+
+Observações:
+- Este ZIP é o projeto-fonte, não é o APK compilado.
+- A primeira sincronização precisa de internet para baixar o Android Gradle Plugin e componentes do SDK.
+- O catálogo e os pedidos continuam usando armazenamento local do navegador/WebView deste aparelho. Não há sincronização automática entre celulares.
+- O envio do pedido abre o WhatsApp para a cliente concluir o envio.
